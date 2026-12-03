@@ -15,12 +15,27 @@ export interface EngineeringPrinciple {
   keywords: string[];
 }
 
-export interface TimelineEntry {
+export interface ExperienceEntry {
   period: string;
   role: string;
   organization: string;
   location?: string;
   description: string;
+}
+
+export interface Credential {
+  id: string;
+  period: string;
+  year: string;
+  title: string;
+  issuer: string;
+  location?: string;
+  detail?: string;
+  /**
+   * Ruta relativa dentro de /public (imagen .jpg/.png/.webp o .pdf).
+   * Ejemplo: '/certificates/scrum-sfpc.jpg' o '/certificates/scrum-sfpc.pdf'
+   */
+  certificateUrl?: string;
 }
 
 export interface StackCategory {
@@ -31,8 +46,10 @@ export interface StackCategory {
 export const siteProfile = {
   name: 'Renzo Valencia',
   fullName: 'Renzo Valencia Pinedo',
+  portraitCaption: 'RENZO VALENCIA · ING. DE SISTEMAS',
+  portraitUrl: '/images/renzo-profile.jpg',
   location: 'Chiclayo, Perú',
-  availability: 'DISPONIBLE PARA NUEVOS PROYECTOS · CHICLAYO, PERÚ (REMOTO / HÍBRIDO)',
+  availability: 'DISPONIBLE PARA NUEVOS PROYECTOS · CHICLAYO, PERÚ',
   headline:
     'Ingeniero de Sistemas diseñando software Full-Stack, Mobile y GIS en producción.',
   subtitle:
@@ -89,7 +106,7 @@ export const engineeringPrinciples: EngineeringPrinciple[] = [
   },
 ];
 
-export const timelineEntries: TimelineEntry[] = [
+export const experienceEntries: ExperienceEntry[] = [
   {
     period: 'MAR 2026 – PRESENTE',
     role: 'Desarrollador Full-Stack (Practicante Profesional de Sistemas)',
@@ -98,20 +115,39 @@ export const timelineEntries: TimelineEntry[] = [
     description:
       'Diseño, desarrollo y despliegue de 3 plataformas operativas End-to-End en producción para auditoría en campo, despacho de interrupciones en tiempo real y control analítico de pérdidas eléctricas.',
   },
+];
+
+export const credentials: Credential[] = [
   {
+    id: 'bachiller-usat',
     period: '2019 – 2025',
-    role: 'Bachiller en Ingeniería de Sistemas y Computación',
-    organization: 'Universidad Santo Toribio de Mogrovejo (USAT)',
+    year: '2025',
+    title: 'Bachiller en Ingeniería de Sistemas y Computación',
+    issuer: 'Universidad Santo Toribio de Mogrovejo (USAT)',
     location: 'Chiclayo, Perú',
-    description:
+    detail:
       'Formación en ingeniería de software, arquitectura de sistemas, bases de datos relacionales y análisis de datos aplicados a entornos empresariales.',
+    certificateUrl: '/certificates/bachiller-usat.jpg',
   },
   {
+    id: 'scrum-sfpc',
     period: '2024',
-    role: 'Certificaciones',
-    organization: 'CertiProf · Formación Complementaria',
-    description:
-      'Scrum Foundation Professional Certification (SFPC, CertiProf) · Diplomado en Ofimática Profesional (Excel, Power BI, Power Query, MS Project; 480 h).',
+    year: '2024',
+    title: 'Scrum Foundation Professional Certification (SFPC)',
+    issuer: 'CertiProf',
+    detail:
+      'Fundamentos de gestión ágil de productos, entrega iterativa y trabajo colaborativo en equipos multidisciplinarios de ingeniería.',
+    certificateUrl: '/certificates/scrum-sfpc.jpg',
+  },
+  {
+    id: 'diplomado-ofimatica',
+    period: '2024',
+    year: '2024',
+    title: 'Diplomado en Ofimática Profesional (Power BI, Power Query, Excel, MS Project — 480 h)',
+    issuer: 'Formación Especializada en Analítica y Gestión',
+    detail:
+      'Modelamiento de datos, automatización de reportes ejecutivos, consultas con Power Query y control de proyectos.',
+    certificateUrl: '/certificates/diplomado-ofimatica.jpg',
   },
 ];
 

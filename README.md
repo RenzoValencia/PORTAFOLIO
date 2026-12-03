@@ -6,28 +6,50 @@ Portafolio profesional de minimalismo editorial técnico construido con **React 
 
 ```text
 ├── public/
-│   ├── README_CV.txt                     # Instrucciones para colocar el CV
-│   └── CV_Renzo_Valencia_FullStack.pdf   # (Agregar tu PDF aquí)
+│   ├── CV_Renzo_Valencia_FullStack.pdf
+│   ├── images/
+│   │   └── renzo-profile.jpg                 # Retrato editorial del Hero
+│   └── certificates/
+│       ├── bachiller-usat.jpg                # Grado de Bachiller USAT
+│       ├── scrum-sfpc.jpg                    # Scrum Foundation (SFPC)
+│       └── diplomado-ofimatica.jpg           # Diplomado en Ofimática (480 h)
 ├── src/
 │   ├── components/
 │   │   ├── diagrams/
-│   │   │   └── ProjectDiagrams.tsx       # 3 diagramas técnicos SVG monocromáticos
-│   │   ├── CaseStudyModal.tsx            # Vista detallada de casos de estudio (ESC / hash URL)
-│   │   ├── ContactSection.tsx            # Contacto con botón interactivo de copiar correo y footer
-│   │   ├── ExperienceSection.tsx         # Experiencia, formación y stack por categorías
-│   │   ├── Hero.tsx                      # Hero editorial asimétrico y métricas tabulares
-│   │   ├── Navbar.tsx                    # Barra fija minimalista y menú móvil
-│   │   ├── PrinciplesSection.tsx         # Grilla 2x2 de enfoque de ingeniería y producto
-│   │   └── ProjectsSection.tsx           # Bloques editoriales horizontales de los 3 sistemas ENSA
+│   │   │   └── ProjectDiagrams.tsx           # 3 diagramas técnicos SVG monocromáticos
+│   │   ├── CaseStudyModal.tsx                # Vista detallada de casos de estudio (ESC / hash URL)
+│   │   ├── CertificateModal.tsx              # Visor Lightbox para certificados (imagen o PDF)
+│   │   ├── ContactSection.tsx                # Contacto con botón interactivo de copiar correo y footer
+│   │   ├── ExperienceSection.tsx             # Experiencia, credenciales con visor y stack por categorías
+│   │   ├── Hero.tsx                          # Hero full-viewport con split layout y retrato editorial
+│   │   ├── Navbar.tsx                        # Barra fija minimalista y menú móvil
+│   │   ├── PrinciplesSection.tsx             # Grilla 2x2 de enfoque de ingeniería y producto
+│   │   └── ProjectsSection.tsx               # Bloques editoriales horizontales de los 3 sistemas ENSA
 │   ├── data/
-│   │   ├── portfolio.ts                  # Textos, métricas, trayectoria, stack y re-export de proyectos
-│   │   └── projects.ts                   # Datos de los 3 casos de estudio + screenshots?: string[]
+│   │   ├── portfolio.ts                      # Textos, métricas, trayectoria, credenciales y stack
+│   │   └── projects.ts                       # Datos de los 3 casos de estudio + screenshots?: string[]
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
-├── index.html                            # Google Fonts (Inter + JetBrains Mono) y SEO / Open Graph
-└── render.yaml                           # Blueprint opcional para Render Static Site
+├── index.html                                # Google Fonts (Inter + JetBrains Mono) y SEO / Open Graph
+└── render.yaml                               # Blueprint opcional para Render Static Site
 ```
+
+## Guía de archivos multimedia (`public/`)
+
+Coloca tus archivos estáticos en las siguientes rutas exactas (sin notas internas en `public/`):
+
+1. **Currículum (PDF):**
+   - `public/CV_Renzo_Valencia_FullStack.pdf`
+2. **Foto de perfil del Hero:**
+   - `public/images/renzo-profile.jpg` (recomendado: retrato vertical nítido, rostro y hombros centrados en el tercio superior; mientras no exista el archivo se muestra un fallback editorial monocromático).
+3. **Certificados para el visor modal (Lightbox):**
+   - `public/certificates/bachiller-usat.jpg`
+   - `public/certificates/scrum-sfpc.jpg`
+   - `public/certificates/diplomado-ofimatica.jpg`
+   - *Nota:* si alguno de tus certificados está en formato `.pdf` (o `.png`/`.webp`), colócalo en `public/certificates/` y actualiza su campo `certificateUrl` en `src/data/portfolio.ts`. El visor soporta tanto imágenes como PDFs.
+4. **Capturas opcionales de casos de estudio:**
+   - Colócalas en `public/screenshots/` y agrega sus rutas al arreglo `screenshots` en `src/data/projects.ts`.
 
 ## Ejecución local
 
@@ -43,12 +65,7 @@ npm run build
 npm run preview
 ```
 
-## Configuración previa antes de desplegar
-
-1. **Agregar tu CV en PDF:** copia tu archivo en `public/CV_Renzo_Valencia_FullStack.pdf`.
-2. **Capturas opcionales de proyectos:** cuando desees mostrar pantallas anonimizadas en algún caso de estudio, coloca las imágenes en `public/screenshots/` y agrega sus rutas al arreglo `screenshots` en `src/data/projects.ts`.
-
 ## Despliegue en Render (Static Site)
 
-- **Build Command:** `npm install && npm run build` (o `npm run build`)
+- **Build Command:** `npm run build`
 - **Publish Directory:** `dist`
