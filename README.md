@@ -8,9 +8,9 @@ Portafolio profesional de minimalismo editorial técnico construido con **React 
 ├── public/
 │   ├── CV_Renzo_Valencia_FullStack.pdf
 │   ├── images/
-│   │   └── renzo-profile.jpg                 # Retrato editorial del Hero
+│   │   └── renzo-profile.png                 # Retrato editorial del Hero
 │   └── certificates/
-│       ├── bachiller-usat.jpg                # Grado de Bachiller USAT
+│       ├── bachiller-usat.jpeg               # Grado de Bachiller USAT
 │       ├── scrum-sfpc.jpg                    # Scrum Foundation (SFPC)
 │       └── diplomado-ofimatica.jpg           # Diplomado en Ofimática (480 h)
 ├── src/
@@ -42,9 +42,9 @@ Coloca tus archivos estáticos en las siguientes rutas exactas (sin notas intern
 1. **Currículum (PDF):**
    - `public/CV_Renzo_Valencia_FullStack.pdf`
 2. **Foto de perfil del Hero:**
-   - `public/images/renzo-profile.jpg` (recomendado: retrato vertical nítido, rostro y hombros centrados en el tercio superior; mientras no exista el archivo se muestra un fallback editorial monocromático).
+   - `public/images/renzo-profile.png` (recomendado: retrato vertical nítido, rostro y hombros centrados en el tercio superior; mientras no exista el archivo se muestra un fallback editorial monocromático).
 3. **Certificados para el visor modal (Lightbox):**
-   - `public/certificates/bachiller-usat.jpg`
+   - `public/certificates/bachiller-usat.jpeg`
    - `public/certificates/scrum-sfpc.jpg`
    - `public/certificates/diplomado-ofimatica.jpg`
    - *Nota:* si alguno de tus certificados está en formato `.pdf` (o `.png`/`.webp`), colócalo en `public/certificates/` y actualiza su campo `certificateUrl` en `src/data/portfolio.ts`. El visor soporta tanto imágenes como PDFs.

@@ -47,7 +47,7 @@ export const siteProfile = {
   name: 'Renzo Valencia',
   fullName: 'Renzo Valencia Pinedo',
   portraitCaption: 'RENZO VALENCIA · ING. DE SISTEMAS',
-  portraitUrl: '/images/renzo-profile.jpg',
+  portraitUrl: '/images/renzo-profile.png',
   location: 'Chiclayo, Perú',
   availability: 'DISPONIBLE PARA NUEVOS PROYECTOS · CHICLAYO, PERÚ',
   headline:
@@ -127,7 +127,7 @@ export const credentials: Credential[] = [
     location: 'Chiclayo, Perú',
     detail:
       'Formación en ingeniería de software, arquitectura de sistemas, bases de datos relacionales y análisis de datos aplicados a entornos empresariales.',
-    certificateUrl: '/certificates/bachiller-usat.jpg',
+    certificateUrl: '/certificates/bachiller-usat.jpeg',
   },
   {
     id: 'scrum-sfpc',
