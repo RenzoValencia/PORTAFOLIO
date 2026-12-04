@@ -1,7 +1,8 @@
-import { projects, type Project, type ProjectId } from './projects';
+import { projects, type Project, type ProjectId, type ProjectScreenshot } from './projects';
+import type { SectionId } from '../utils/navigation';
 
 export { projects };
-export type { Project, ProjectId };
+export type { Project, ProjectId, ProjectScreenshot };
 
 export interface HeroMetric {
   value: string;
@@ -46,12 +47,12 @@ export interface StackCategory {
 export const siteProfile = {
   name: 'Renzo Valencia',
   fullName: 'Renzo Valencia Pinedo',
-  portraitCaption: 'RENZO VALENCIA · ING. DE SISTEMAS',
+  portraitCaption: 'RENZO VALENCIA · FULL-STACK & MOBILE',
   portraitUrl: '/images/renzo-profile.png',
   location: 'Chiclayo, Perú',
   availability: 'DISPONIBLE PARA NUEVOS PROYECTOS · CHICLAYO, PERÚ',
   headline:
-    'Ingeniero de Sistemas diseñando software Full-Stack, Mobile y GIS en producción.',
+    'Desarrollador Full-Stack, Mobile y GIS diseñando software en producción',
   subtitle:
     'Construyo plataformas End-to-End con Python, TypeScript, React y Flutter sobre PostgreSQL/PostGIS: desde apps móviles offline-first hasta telemetría GPS en tiempo real y pipelines ETL.',
   cvUrl: '/CV_Renzo_Valencia_FullStack.pdf',
@@ -61,11 +62,11 @@ export const siteProfile = {
   footerText: '© 2026 Renzo Valencia Pinedo — Chiclayo, Perú',
 };
 
-export const navigationLinks = [
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Enfoque', href: '#enfoque' },
-  { label: 'Trayectoria', href: '#trayectoria' },
-  { label: 'Contacto', href: '#contacto' },
+export const navigationLinks: Array<{ label: string; id: SectionId }> = [
+  { label: 'Proyectos', id: 'proyectos' },
+  { label: 'Enfoque', id: 'enfoque' },
+  { label: 'Trayectoria', id: 'trayectoria' },
+  { label: 'Contacto', id: 'contacto' },
 ];
 
 export const heroMetrics: HeroMetric[] = [
@@ -105,6 +106,12 @@ export const engineeringPrinciples: EngineeringPrinciple[] = [
     keywords: ['FastAPI', 'TypeScript', 'JWT / RBAC', 'Docker'],
   },
 ];
+
+export const aboutProfile = {
+  summary:
+    'Desarrollador Full-Stack y Mobile enfocado en construir productos digitales de principio a fin, conectando arquitectura backend sólida con interfaces web y móviles claras y rápidas. Me involucro desde entender el problema real del usuario hasta el despliegue en producción, priorizando código mantenible, comunicación directa y entregas iterativas en equipo.',
+  languages: 'Español (Nativo) · Inglés (Básico / Lectura técnica de documentación)',
+};
 
 export const experienceEntries: ExperienceEntry[] = [
   {

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { ProjectDiagram } from './diagrams/ProjectDiagrams';
+import { Reveal } from './Reveal';
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -9,31 +10,33 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionProps) {
   return (
-    <section id="proyectos" className="scroll-mt-16 border-b border-[#222222]">
+    <section id="proyectos" className="scroll-mt-20 border-b border-[#222222]">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-28">
         {/* Section Heading */}
-        <div className="mb-12 flex flex-col gap-3 sm:mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#71717A]">
-            01 / CASOS DE ESTUDIO
-          </p>
-          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <h2 className="text-2xl font-medium tracking-[-0.025em] text-[#F4F4F5] sm:text-3xl">
-              Plataformas operativas en producción
-            </h2>
-            <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-              Tres sistemas End-to-End diseñados y desplegados para operación eléctrica en campo,
-              control geoespacial y analítica de datos en Electronorte S.A. (ENSA).
+        <Reveal>
+          <div className="mb-12 flex flex-col gap-3 sm:mb-14">
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#71717A]">
+              01 / CASOS DE ESTUDIO
             </p>
+            <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+              <h2 className="text-2xl font-medium tracking-[-0.025em] text-[#F4F4F5] sm:text-3xl">
+                Plataformas operativas en producción
+              </h2>
+              <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
+                Tres sistemas End-to-End diseñados y desplegados para operación eléctrica en campo,
+                control geoespacial y analítica de datos en Electronorte S.A. (ENSA).
+              </p>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Horizontal Stacked Editorial Blocks */}
         <div className="flex flex-col gap-8">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              className="group overflow-hidden rounded-sm border border-[#222222] bg-[#111111] transition-colors duration-200 hover:border-[#3A3A3A] hover:bg-[#161616]"
-            >
+          {projects.map((project, index) => (
+            <Reveal key={project.id} delayMs={index * 60}>
+              <article
+                className="group overflow-hidden rounded-sm border border-[#222222] bg-[#111111] transition-colors duration-200 hover:border-[#3A3A3A] hover:bg-[#161616]"
+              >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Left Column: Editorial Context, Impact, Metrics, Stack & CTA */}
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
@@ -100,7 +103,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                     <button
                       type="button"
                       onClick={() => onSelectProject(project)}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#F4F4F5] transition-colors duration-150 hover:text-[#FFFFFF]"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#F4F4F5] transition-all duration-150 hover:text-[#FFFFFF] active:scale-[0.98]"
                     >
                       <span>Explorar caso de estudio</span>
                       <ArrowRight
@@ -132,6 +135,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

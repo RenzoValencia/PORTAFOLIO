@@ -8,42 +8,98 @@ import { PrinciplesSection } from './components/PrinciplesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { projects, type Project } from './data/portfolio';
 
-const CASE_HASH_PREFIX = '#caso/';
+const CASE_PATH_PREFIX = '/caso/';
+const LEGACY_HASH_PREFIX = '#caso/';
 
-function getProjectFromHash(): Project | null {
-  const hash = window.location.hash;
-  if (!hash.startsWith(CASE_HASH_PREFIX)) {
-    return null;
+function findProjectById(rawId: string): Project | null {
+  const cleanId = rawId.replace(/\/+$/, '');
+  return projects.find((project) => project.id === cleanId) ?? null;
+}
+
+function getProjectFromLocation(): Project | null {
+  const { pathname, hash } = window.location;
+
+  if (pathname.startsWith(CASE_PATH_PREFIX)) {
+    const id = pathname.slice(CASE_PATH_PREFIX.length);
+    return findProjectById(id);
   }
-  const id = hash.slice(CASE_HASH_PREFIX.length);
-  return projects.find((project) => project.id === id) ?? null;
+
+  if (hash.startsWith(LEGACY_HASH_PREFIX)) {
+    const id = hash.slice(LEGACY_HASH_PREFIX.length);
+    return findProjectById(id);
+  }
+
+  return null;
 }
 
 export function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(() =>
-    typeof window !== 'undefined' ? getProjectFromHash() : null
+    typeof window !== 'undefined' ? getProjectFromLocation() : null
   );
 
+  // Manual scroll restoration + canonical clean URL handling on mount
   useEffect(() => {
-    const handleHashChange = () => {
-      setActiveProject(getProjectFromHash());
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    const { pathname, hash } = window.location;
+
+    // Upgrade legacy #caso/<id> URLs cleanly to /caso/<id>
+    if (hash.startsWith(LEGACY_HASH_PREFIX)) {
+      const legacyId = hash.slice(LEGACY_HASH_PREFIX.length);
+      const matched = findProjectById(legacyId);
+      if (matched) {
+        window.history.replaceState({ caseId: matched.id }, '', `${CASE_PATH_PREFIX}${matched.id}`);
+        setActiveProject(matched);
+        return;
+      }
+      window.history.replaceState(null, '', '/');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    // If arriving on /caso/<unknown>, clean up back to /
+    if (pathname.startsWith(CASE_PATH_PREFIX)) {
+      const matched = getProjectFromLocation();
+      if (!matched) {
+        window.history.replaceState(null, '', '/');
+        setActiveProject(null);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      return;
+    }
+
+    // Reloading or landing on / always shows Hero from top without stray hashes
+    if (pathname === '/' || pathname === '') {
+      if (hash) {
+        window.history.replaceState(null, '', '/');
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, []);
+
+  // Sync modal state with browser Back / Forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveProject(getProjectFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const handleSelectProject = useCallback((project: Project) => {
     setActiveProject(project);
-    const targetHash = `${CASE_HASH_PREFIX}${project.id}`;
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', targetHash);
+    const targetPath = `${CASE_PATH_PREFIX}${project.id}`;
+    if (window.location.pathname !== targetPath || window.location.hash !== '') {
+      window.history.pushState({ caseId: project.id }, '', targetPath);
     }
   }, []);
 
   const handleCloseModal = useCallback(() => {
     setActiveProject(null);
-    if (window.location.hash.startsWith(CASE_HASH_PREFIX)) {
-      window.history.replaceState(null, '', '#proyectos');
+    if (window.location.pathname !== '/' || window.location.hash !== '') {
+      window.history.pushState(null, '', '/');
     }
   }, []);
 

@@ -1,7 +1,7 @@
 export type ProjectId =
   | 'auditoria-clandestinas'
   | 'despacho-interrupciones'
-  | 'gravity-perdidas';
+  | 'perdidas-electricas';
 
 export interface ProjectDecision {
   title: string;
@@ -12,6 +12,12 @@ export interface ProjectDecision {
 export interface ProjectMetric {
   label: string;
   value: string;
+}
+
+export interface ProjectScreenshot {
+  src: string;
+  caption: string;
+  isMobile?: boolean;
 }
 
 export interface Project {
@@ -30,12 +36,7 @@ export interface Project {
   decisions: ProjectDecision[];
   outcomes: string[];
   architectureCaption: string;
-  /**
-   * Espacio preparado para agregar capturas de pantalla anonimizadas en el futuro.
-   * Ejemplo: ['/screenshots/gravity-map.png', '/screenshots/gravity-dashboard.png']
-   * El modal renderizará automáticamente la galería sin modificar el layout.
-   */
-  screenshots?: string[];
+  screenshots?: ProjectScreenshot[];
   confidentialityNote: string;
 }
 
@@ -101,7 +102,19 @@ export const projects: Project[] = [
     ],
     architectureCaption:
       'Flujo End-to-End: App Flutter Offline (SQFlite) → Sync Idempotente + Conversión HEIC a JPEG → FastAPI + Caché RAM Haversine → PostgreSQL / Supabase + Dashboard GIS React.',
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/screenshots/clandestinos-1.webp',
+        caption:
+          'App móvil Flutter Offline-First: captura de evidencia en campo y cola local transaccional en SQFlite.',
+        isMobile: true,
+      },
+      {
+        src: '/screenshots/clandestinos-2.webp',
+        caption:
+          'Dashboard GIS en React: monitoreo de telemetría GPS, alertas de inactividad y auditoría de reincidencias.',
+      },
+    ],
     confidentialityNote: CONFIDENTIALITY_NOTE,
   },
   {
@@ -163,14 +176,26 @@ export const projects: Project[] = [
     ],
     architectureCaption:
       'Flujo End-to-End: Hardware GPS MiCODUS + App React Native → Node.js + Socket.io (<15s) → PostGIS → Centro de Control Canvas / Leaflet (Ray-Casting).',
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/screenshots/despacho-1.webp',
+        caption:
+          'Centro de control GIS con React-Leaflet + HTML5 Canvas, renderizado adaptativo por zoom y despacho por polígonos.',
+      },
+      {
+        src: '/screenshots/despacho-2.webp',
+        caption:
+          'App móvil React Native (Expo): priorización de fallas por cercanía Haversine y navegación nativa en campo.',
+        isMobile: true,
+      },
+    ],
     confidentialityNote: CONFIDENTIALITY_NOTE,
   },
   {
-    id: 'gravity-perdidas',
+    id: 'perdidas-electricas',
     index: '03',
-    title: 'Gravity — Plataforma de Control y Analítica de Pérdidas Eléctricas',
-    shortTitle: 'Gravity · Analítica de Pérdidas Eléctricas',
+    title: 'Plataforma de Control y Analítica de Pérdidas Eléctricas',
+    shortTitle: 'Control y Analítica de Pérdidas Eléctricas',
     role: 'Full-Stack & Data Engineer',
     year: '2026',
     company: 'Electronorte S.A. (ENSA)',
@@ -225,7 +250,18 @@ export const projects: Project[] = [
     ],
     architectureCaption:
       'Flujo End-to-End: Reportes Excel + KMZ 25 MB → ETL Pandas + Escudo YoY + GZip 3 MB → MySQL + K-Means Routing → Visor GIS React + Excel OpenPyXL.',
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/screenshots/perdidas-1.webp',
+        caption:
+          'Visor GIS en React con capas cartográficas comprimidas (-88%) y zonificación de rutas mediante K-Means.',
+      },
+      {
+        src: '/screenshots/perdidas-2.webp',
+        caption:
+          'Panel analítico en Recharts para auditoría de desbalances (>30%), Escudo Estacional YoY y reportes OpenPyXL.',
+      },
+    ],
     confidentialityNote: CONFIDENTIALITY_NOTE,
   },
 ];

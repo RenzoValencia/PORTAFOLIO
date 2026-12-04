@@ -13,18 +13,28 @@ Portafolio profesional de minimalismo editorial técnico construido con **React 
 │       ├── bachiller-usat.jpeg               # Grado de Bachiller USAT
 │       ├── scrum-sfpc.jpg                    # Scrum Foundation (SFPC)
 │       └── diplomado-ofimatica.jpg           # Diplomado en Ofimática (480 h)
+│   └── screenshots/
+│       ├── clandestinos-1.webp               # App móvil Flutter Offline-First
+│       ├── clandestinos-2.webp               # Dashboard GIS React
+│       ├── despacho-1.webp                   # Centro de control GIS Canvas/Leaflet
+│       ├── despacho-2.webp                   # App móvil React Native (Expo)
+│       ├── perdidas-1.webp                   # Visor GIS optimizado (-88%)
+│       └── perdidas-2.webp                   # Panel analítico YoY / Recharts
 ├── src/
 │   ├── components/
 │   │   ├── diagrams/
 │   │   │   └── ProjectDiagrams.tsx           # 3 diagramas técnicos SVG monocromáticos
-│   │   ├── CaseStudyModal.tsx                # Vista detallada de casos de estudio (ESC / hash URL)
+│   │   ├── CaseStudyModal.tsx                # Vista detallada de casos de estudio (ESC / /caso/:id)
 │   │   ├── CertificateModal.tsx              # Visor Lightbox para certificados (imagen o PDF)
 │   │   ├── ContactSection.tsx                # Contacto con botón interactivo de copiar correo y footer
 │   │   ├── ExperienceSection.tsx             # Experiencia, credenciales con visor y stack por categorías
 │   │   ├── Hero.tsx                          # Hero full-viewport con split layout y retrato editorial
-│   │   ├── Navbar.tsx                        # Barra fija minimalista y menú móvil
+│   │   ├── Navbar.tsx                        # Barra fija con Scroll Spy, progreso 1px y menú móvil
 │   │   ├── PrinciplesSection.tsx             # Grilla 2x2 de enfoque de ingeniería y producto
-│   │   └── ProjectsSection.tsx               # Bloques editoriales horizontales de los 3 sistemas ENSA
+│   │   ├── ProjectsSection.tsx               # Bloques editoriales horizontales de los 3 sistemas ENSA
+│   │   └── Reveal.tsx                        # Micro-animación editorial basada en IntersectionObserver
+│   ├── utils/
+│   │   └── navigation.ts                     # Scroll suave sin hashes en la URL
 │   ├── data/
 │   │   ├── portfolio.ts                      # Textos, métricas, trayectoria, credenciales y stack
 │   │   └── projects.ts                       # Datos de los 3 casos de estudio + screenshots?: string[]
@@ -48,8 +58,11 @@ Coloca tus archivos estáticos en las siguientes rutas exactas (sin notas intern
    - `public/certificates/scrum-sfpc.jpg`
    - `public/certificates/diplomado-ofimatica.jpg`
    - *Nota:* si alguno de tus certificados está en formato `.pdf` (o `.png`/`.webp`), colócalo en `public/certificates/` y actualiza su campo `certificateUrl` en `src/data/portfolio.ts`. El visor soporta tanto imágenes como PDFs.
-4. **Capturas opcionales de casos de estudio:**
-   - Colócalas en `public/screenshots/` y agrega sus rutas al arreglo `screenshots` en `src/data/projects.ts`.
+4. **Capturas reales de los casos de estudio (`public/screenshots/`):**
+   - `public/screenshots/clandestinos-1.webp` (móvil) y `clandestinos-2.webp` (web)
+   - `public/screenshots/despacho-1.webp` (web) y `despacho-2.webp` (móvil)
+   - `public/screenshots/perdidas-1.webp` (web) y `perdidas-2.webp` (web)
+   - *Nota:* cualquier imagen que todavía no exista se oculta automáticamente en el modal sin mostrar íconos rotos.
 
 ## Ejecución local
 

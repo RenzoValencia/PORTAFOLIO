@@ -80,6 +80,14 @@ function AuditoriaPreview() {
         strokeWidth="1"
         markerEnd="url(#aud-prev-arrow)"
       />
+      <line
+        x1="204"
+        y1="93"
+        x2="249"
+        y2="93"
+        strokeWidth="1.2"
+        className="diagram-flow-overlay"
+      />
       <text x="228" y="85" textAnchor="middle" fill="#71717A" fontFamily={MONO} fontSize="8">
         QUEUE
       </text>
@@ -99,6 +107,12 @@ function AuditoriaPreview() {
         strokeWidth="1"
         markerEnd="url(#aud-prev-arrow)"
       />
+      <path
+        d="M348 130 L348 150 L112 150 L112 165"
+        fill="none"
+        strokeWidth="1.2"
+        className="diagram-flow-overlay"
+      />
 
       {/* Row 2: FastAPI + RAM Haversine -> PostgreSQL + Dashboard GIS */}
       <g>
@@ -117,6 +131,14 @@ function AuditoriaPreview() {
         stroke="#52525B"
         strokeWidth="1"
         markerEnd="url(#aud-prev-arrow)"
+      />
+      <line
+        x1="204"
+        y1="213"
+        x2="249"
+        y2="213"
+        strokeWidth="1.2"
+        className="diagram-flow-overlay"
       />
       <text x="228" y="205" textAnchor="middle" fill="#71717A" fontFamily={MONO} fontSize="8">
         CTEs
@@ -235,7 +257,9 @@ function DespachoPreview() {
 
       {/* Merge lines to Node.js + Socket.io */}
       <path d="M184 80 L214 80 L214 112 L242 112" fill="none" stroke="#52525B" strokeWidth="1" markerEnd="url(#desp-prev-arrow)" />
+      <path d="M184 80 L214 80 L214 112 L239 112" fill="none" strokeWidth="1.2" className="diagram-flow-overlay" />
       <path d="M184 144 L214 144 L214 112" fill="none" stroke="#52525B" strokeWidth="1" />
+      <path d="M184 144 L214 144 L214 112" fill="none" strokeWidth="1.2" className="diagram-flow-overlay" />
 
       {/* Realtime Hub */}
       <rect x="246" y="64" width="194" height="96" rx="4" fill="#141414" stroke="#3A3A3A" strokeWidth="1" />
@@ -246,6 +270,7 @@ function DespachoPreview() {
 
       {/* Down to PostGIS and Control Center */}
       <path d="M343 160 L343 176 L112 176 L112 190" fill="none" stroke="#52525B" strokeWidth="1" markerEnd="url(#desp-prev-arrow)" />
+      <path d="M343 160 L343 176 L112 176 L112 187" fill="none" strokeWidth="1.2" className="diagram-flow-overlay" />
 
       {/* PostGIS */}
       <rect x="20" y="194" width="164" height="64" rx="4" fill="#111111" stroke="#2A2A2A" strokeWidth="1" />
@@ -254,6 +279,7 @@ function DespachoPreview() {
       <text x="32" y="248" fill="#71717A" fontFamily={MONO} fontSize="8.5">ETL Excel · Multi-sede</text>
 
       <line x1="184" y1="226" x2="242" y2="226" stroke="#52525B" strokeWidth="1" markerEnd="url(#desp-prev-arrow)" />
+      <line x1="184" y1="226" x2="239" y2="226" strokeWidth="1.2" className="diagram-flow-overlay" />
       <text x="213" y="218" textAnchor="middle" fill="#71717A" fontFamily={MONO} fontSize="8">GEO</text>
 
       {/* Control Center */}
@@ -332,20 +358,20 @@ function DespachoDetailed() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  3. GRAVITY — CONTROL Y ANALÍTICA DE PÉRDIDAS ELÉCTRICAS                   */
+/*  3. PLATAFORMA DE CONTROL Y ANALÍTICA DE PÉRDIDAS ELÉCTRICAS               */
 /* -------------------------------------------------------------------------- */
 
-function GravityPreview() {
+function PerdidasPreview() {
   return (
     <svg
       viewBox="0 0 460 280"
       className="h-auto w-full block"
       role="img"
-      aria-label="Diagrama de arquitectura de Gravity, Plataforma de Control y Analítica de Pérdidas Eléctricas"
+      aria-label="Diagrama de arquitectura de la Plataforma de Control y Analítica de Pérdidas Eléctricas"
     >
-      <DiagramDefs idPrefix="grav-prev" />
+      <DiagramDefs idPrefix="perd-prev" />
       <rect width="460" height="280" fill="#0D0D0D" />
-      <rect width="460" height="280" fill="url(#grav-prev-grid)" />
+      <rect width="460" height="280" fill="url(#perd-prev-grid)" />
 
       <text x="20" y="26" fill="#71717A" fontFamily={MONO} fontSize="9.5" letterSpacing="0.08em">
         ARCH // ETL + ESCUDO YOY + COMPRESIÓN GIS 88%
@@ -358,7 +384,8 @@ function GravityPreview() {
       <text x="32" y="95" fill="#F4F4F5" fontFamily={SANS} fontSize="12" fontWeight="500">Excel + KMZ (25 MB)</text>
       <text x="32" y="114" fill="#A1A1AA" fontFamily={MONO} fontSize="9.5">SED · Alimentadores · AP</text>
 
-      <line x1="204" y1="93" x2="252" y2="93" stroke="#52525B" strokeWidth="1" markerEnd="url(#grav-prev-arrow)" />
+      <line x1="204" y1="93" x2="252" y2="93" stroke="#52525B" strokeWidth="1" markerEnd="url(#perd-prev-arrow)" />
+      <line x1="204" y1="93" x2="249" y2="93" strokeWidth="1.2" className="diagram-flow-overlay" />
       <text x="228" y="85" textAnchor="middle" fill="#71717A" fontFamily={MONO} fontSize="8">ETL</text>
 
       {/* Box 2: Pandas + YoY + GZip */}
@@ -367,7 +394,8 @@ function GravityPreview() {
       <text x="268" y="95" fill="#F4F4F5" fontFamily={SANS} fontSize="12" fontWeight="500">Pandas + Escudo YoY</text>
       <text x="268" y="114" fill="#A1A1AA" fontFamily={MONO} fontSize="9.5">GZip 3 MB · Rollback lotes</text>
 
-      <path d="M348 130 L348 150 L112 150 L112 168" fill="none" stroke="#52525B" strokeWidth="1" markerEnd="url(#grav-prev-arrow)" />
+      <path d="M348 130 L348 150 L112 150 L112 168" fill="none" stroke="#52525B" strokeWidth="1" markerEnd="url(#perd-prev-arrow)" />
+      <path d="M348 130 L348 150 L112 150 L112 165" fill="none" strokeWidth="1.2" className="diagram-flow-overlay" />
 
       {/* Box 3: MySQL + K-Means */}
       <rect x="20" y="172" width="184" height="82" rx="4" fill="#111111" stroke="#2A2A2A" strokeWidth="1" />
@@ -376,7 +404,8 @@ function GravityPreview() {
       <text x="32" y="229" fill="#A1A1AA" fontFamily={MONO} fontSize="9.5">Indexación RAM O(1)</text>
       <text x="32" y="244" fill="#71717A" fontFamily={MONO} fontSize="9">Nearest Neighbor · &gt;30%</text>
 
-      <line x1="204" y1="213" x2="252" y2="213" stroke="#52525B" strokeWidth="1" markerEnd="url(#grav-prev-arrow)" />
+      <line x1="204" y1="213" x2="252" y2="213" stroke="#52525B" strokeWidth="1" markerEnd="url(#perd-prev-arrow)" />
+      <line x1="204" y1="213" x2="249" y2="213" strokeWidth="1.2" className="diagram-flow-overlay" />
       <text x="228" y="205" textAnchor="middle" fill="#71717A" fontFamily={MONO} fontSize="8">3 MB</text>
 
       {/* Box 4: Visor GIS React + Excel */}
@@ -389,20 +418,20 @@ function GravityPreview() {
   );
 }
 
-function GravityDetailed() {
+function PerdidasDetailed() {
   return (
     <svg
       viewBox="0 0 880 230"
       className="h-auto w-full block"
       role="img"
-      aria-label="Diagrama técnico detallado de Gravity, Plataforma de Control y Analítica de Pérdidas Eléctricas"
+      aria-label="Diagrama técnico detallado de la Plataforma de Control y Analítica de Pérdidas Eléctricas"
     >
-      <DiagramDefs idPrefix="grav-det" />
+      <DiagramDefs idPrefix="perd-det" />
       <rect width="880" height="230" fill="#0D0D0D" />
-      <rect width="880" height="230" fill="url(#grav-det-grid)" />
+      <rect width="880" height="230" fill="url(#perd-det-grid)" />
 
       <text x="24" y="28" fill="#71717A" fontFamily={MONO} fontSize="10" letterSpacing="0.08em">
-        FLUJO DE ARQUITECTURA // GRAVITY · CONTROL DE PÉRDIDAS ELÉCTRICAS
+        FLUJO DE ARQUITECTURA // CONTROL Y ANALÍTICA DE PÉRDIDAS ELÉCTRICAS
       </text>
       <line x1="24" y1="40" x2="856" y2="40" stroke="#1E1E1E" strokeWidth="1" />
 
@@ -415,7 +444,7 @@ function GravityDetailed() {
       <text x="38" y="160" fill="#71717A" fontFamily={MONO} fontSize="9.5">Alimentadores y SED</text>
       <text x="38" y="173" fill="#71717A" fontFamily={MONO} fontSize="9.5">Libres + Alumbrado</text>
 
-      <line x1="206" y1="123" x2="238" y2="123" stroke="#52525B" strokeWidth="1" markerEnd="url(#grav-det-arrow)" />
+      <line x1="206" y1="123" x2="238" y2="123" stroke="#52525B" strokeWidth="1" markerEnd="url(#perd-det-arrow)" />
 
       {/* Node 2 */}
       <rect x="242" y="64" width="194" height="118" rx="4" fill="#141414" stroke="#3F3F46" strokeWidth="1" />
@@ -426,7 +455,7 @@ function GravityDetailed() {
       <text x="256" y="160" fill="#71717A" fontFamily={MONO} fontSize="9.5">Escudo YoY (&gt;30%)</text>
       <text x="256" y="173" fill="#71717A" fontFamily={MONO} fontSize="9.5">Rollback por lotes</text>
 
-      <line x1="436" y1="123" x2="468" y2="123" stroke="#52525B" strokeWidth="1" markerEnd="url(#grav-det-arrow)" />
+      <line x1="436" y1="123" x2="468" y2="123" stroke="#52525B" strokeWidth="1" markerEnd="url(#perd-det-arrow)" />
 
       {/* Node 3 */}
       <rect x="472" y="64" width="182" height="118" rx="4" fill="#111111" stroke="#2E2E2E" strokeWidth="1" />
@@ -437,7 +466,7 @@ function GravityDetailed() {
       <text x="486" y="160" fill="#71717A" fontFamily={MONO} fontSize="9.5">Nearest Neighbor</text>
       <text x="486" y="173" fill="#71717A" fontFamily={MONO} fontSize="9.5">Indexación RAM O(1)</text>
 
-      <line x1="654" y1="123" x2="686" y2="123" stroke="#52525B" strokeWidth="1" markerEnd="url(#grav-det-arrow)" />
+      <line x1="654" y1="123" x2="686" y2="123" stroke="#52525B" strokeWidth="1" markerEnd="url(#perd-det-arrow)" />
 
       {/* Node 4 */}
       <rect x="690" y="64" width="166" height="118" rx="4" fill="#111111" stroke="#2E2E2E" strokeWidth="1" />
@@ -464,5 +493,5 @@ export function ProjectDiagram({ projectId, variant = 'preview' }: ProjectDiagra
     return variant === 'detailed' ? <DespachoDetailed /> : <DespachoPreview />;
   }
 
-  return variant === 'detailed' ? <GravityDetailed /> : <GravityPreview />;
+  return variant === 'detailed' ? <PerdidasDetailed /> : <PerdidasPreview />;
 }

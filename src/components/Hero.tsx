@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { heroMetrics, siteProfile } from '../data/portfolio';
+import { scrollToSection } from '../utils/navigation';
 
 export function Hero() {
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -12,8 +13,11 @@ export function Hero() {
         <div className="my-auto grid grid-cols-1 items-center gap-8 py-2 lg:grid-cols-12 lg:gap-12 lg:py-4">
           {/* Left Column: Editorial Introduction & Actions */}
           <div className="lg:col-span-7">
-            {/* Availability status indicator */}
-            <div className="mb-5 inline-flex items-center gap-2.5 sm:mb-6">
+            {/* Availability status indicator (0ms) */}
+            <div
+              style={{ animationDelay: '0ms' }}
+              className="animate-hero-enter mb-5 inline-flex items-center gap-2.5 sm:mb-6"
+            >
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#22C55E]"
@@ -23,21 +27,31 @@ export function Hero() {
               </span>
             </div>
 
-            {/* Compact Authoritative Headline */}
-            <h1 className="text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.85rem]">
+            {/* Compact Authoritative Headline (60ms) */}
+            <h1
+              style={{ animationDelay: '60ms' }}
+              className="animate-hero-enter text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.85rem]"
+            >
               {siteProfile.headline}
             </h1>
 
-            {/* Concise Subtitle */}
-            <p className="mt-5 max-w-xl text-sm leading-[1.65] text-[#A1A1AA] sm:text-base">
+            {/* Concise Subtitle (120ms) */}
+            <p
+              style={{ animationDelay: '120ms' }}
+              className="animate-hero-enter mt-5 max-w-xl text-sm leading-[1.65] text-[#A1A1AA] sm:text-base"
+            >
               {siteProfile.subtitle}
             </p>
 
-            {/* Primary & Secondary Actions */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            {/* Primary & Secondary Actions (180ms) */}
+            <div
+              style={{ animationDelay: '180ms' }}
+              className="animate-hero-enter mt-7 flex flex-wrap items-center gap-3"
+            >
               <a
-                href="#proyectos"
-                className="group inline-flex items-center gap-2 rounded-sm bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#0A0A0A] transition-opacity duration-150 hover:opacity-90"
+                href="/"
+                onClick={(event) => scrollToSection('proyectos', event)}
+                className="group inline-flex items-center gap-2 rounded-sm bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#0A0A0A] transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
               >
                 <span>Ver casos de estudio</span>
                 <ArrowDown
@@ -49,7 +63,7 @@ export function Hero() {
               <a
                 href={siteProfile.cvUrl}
                 download
-                className="inline-flex items-center gap-2 rounded-sm border border-[#222222] bg-[#111111] px-4 py-2.5 text-sm font-medium text-[#F4F4F5] transition-colors duration-150 hover:border-[#3A3A3A] hover:bg-[#161616]"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#222222] bg-[#111111] px-4 py-2.5 text-sm font-medium text-[#F4F4F5] transition-all duration-150 hover:border-[#3A3A3A] hover:bg-[#161616] active:scale-[0.98]"
               >
                 <Download className="h-4 w-4 text-[#A1A1AA]" strokeWidth={1.5} />
                 <span>Descargar CV</span>
@@ -84,8 +98,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Editorial Portrait Card (compact 16:10 below headline on mobile, vertical 4:4.5 on desktop) */}
-          <div className="lg:col-span-5">
+          {/* Right Column: Editorial Portrait Card (180ms) */}
+          <div style={{ animationDelay: '180ms' }} className="animate-hero-enter lg:col-span-5">
             <figure className="group relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#222222] bg-[#111111] transition-colors duration-200 hover:border-[#3A3A3A] lg:ml-auto lg:aspect-[4/4.5] lg:max-w-[325px]">
               {!portraitFailed ? (
                 <img
@@ -135,8 +149,11 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom Tabular Metrics Bar + Subtle Desktop Scroll Cue */}
-        <div className="mt-6 flex flex-col gap-6 border-t border-[#222222] pt-6 lg:mt-4 lg:flex-row lg:items-end lg:justify-between">
+        {/* Bottom Tabular Metrics Bar + Subtle Desktop Scroll Cue (240ms) */}
+        <div
+          style={{ animationDelay: '240ms' }}
+          className="animate-hero-enter mt-6 flex flex-col gap-6 border-t border-[#222222] pt-6 lg:mt-4 lg:flex-row lg:items-end lg:justify-between"
+        >
           <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             {heroMetrics.map((metric) => (
               <div key={metric.label} className="flex flex-col gap-1">
@@ -151,7 +168,8 @@ export function Hero() {
           </dl>
 
           <a
-            href="#proyectos"
+            href="/"
+            onClick={(event) => scrollToSection('proyectos', event)}
             className="group hidden shrink-0 items-center gap-1.5 pb-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#71717A] transition-colors duration-150 hover:text-[#F4F4F5] lg:inline-flex"
           >
             <span>Scroll</span>
